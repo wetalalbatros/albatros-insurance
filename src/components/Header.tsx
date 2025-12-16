@@ -21,9 +21,12 @@ export function Header() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <Shield className="h-8 w-8 text-emerald-500" />
-            <span className="text-xl font-bold text-slate-700">Albatros</span>
+          <div 
+            className="flex items-center space-x-2 cursor-pointer group" 
+            onClick={() => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            <Shield className="h-8 w-8 text-emerald-500 group-hover:text-emerald-600 transition-colors duration-300" />
+            <span className="text-xl font-bold text-slate-700 group-hover:text-emerald-600 transition-colors duration-300">Albatros</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -32,7 +35,7 @@ export function Header() {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-slate-600 hover:text-emerald-600 transition-colors text-sm"
+                className="text-slate-600 hover:text-emerald-600 transition-all text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-600 hover:after:w-full after:transition-all after:duration-300"
               >
                 {item.name}
               </a>
@@ -43,7 +46,7 @@ export function Header() {
           <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="hover:bg-emerald-50">
                   <Menu className="h-6 w-6 text-slate-600" />
                 </Button>
               </SheetTrigger>
@@ -53,7 +56,7 @@ export function Header() {
                     <a
                       key={item.name}
                       href={item.href}
-                      className="text-slate-600 hover:text-emerald-600 transition-colors py-2"
+                      className="text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition-all py-2 px-3 rounded-md"
                       onClick={() => setIsOpen(false)}
                     >
                       {item.name}

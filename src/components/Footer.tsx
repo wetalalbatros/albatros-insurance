@@ -7,9 +7,12 @@ export function Footer() {
         <div className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4 sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center space-x-2">
-              <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-400" />
-              <span className="text-lg sm:text-xl font-bold">Albatros</span>
+            <div 
+              className="flex items-center space-x-2 cursor-pointer group" 
+              onClick={() => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-400 group-hover:text-emerald-300 transition-colors duration-300" />
+              <span className="text-lg sm:text-xl font-bold group-hover:text-emerald-300 transition-colors duration-300">Albatros</span>
             </div>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
               Захищаємо сім'ї та бізнес понад 50 років з надійними, 
@@ -22,27 +25,27 @@ export function Footer() {
             <h3 className="font-semibold text-sm sm:text-base">Швидкі посилання</h3>
             <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
               <li>
-                <a href="#home" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a href="#home" className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300">
                   Головна
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a href="#about" className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300">
                   Про нас
                 </a>
               </li>
               <li>
-                <a href="#why-us" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a href="#why-us" className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300">
                   Чому ми
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a href="#pricing" className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300">
                   Тарифи
                 </a>
               </li>
               <li>
-                <a href="#quote" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a href="#quote" className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300">
                   Отримати пропозицію
                 </a>
               </li>
@@ -54,22 +57,34 @@ export function Footer() {
             <h3 className="font-semibold text-sm sm:text-base">Типи страхування</h3>
             <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
               <li>
-                <a href="#" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a 
+                  href="#calculator" 
+                  className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300"
+                >
                   Страхування житла
                 </a>
               </li>
               <li>
-                <a href="#" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a 
+                  href="#calculator" 
+                  className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300"
+                >
                   Страхування авто
                 </a>
               </li>
               <li>
-                <a href="#" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a 
+                  href="#calculator" 
+                  className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300"
+                >
                   Страхування життя
                 </a>
               </li>
               <li>
-                <a href="#" className="text-slate-300 hover:text-emerald-400 transition-colors">
+                <a 
+                  href="#calculator" 
+                  className="text-slate-300 hover:text-emerald-400 hover:translate-x-1 inline-block transition-all duration-300"
+                >
                   Страхування бізнесу
                 </a>
               </li>
@@ -80,17 +95,23 @@ export function Footer() {
           <div className="space-y-3 sm:space-y-4">
             <h3 className="font-semibold text-sm sm:text-base">Зв'яжіться з нами</h3>
             <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-              <div className="flex items-center space-x-2">
-                <Phone className="h-3 w-3 sm:h-4 sm:w-4 text-emerald-400 flex-shrink-0" />
-                <span className="text-slate-300">+380 44 123-45-67</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="h-3 w-3 sm:h-4 sm:w-4 text-emerald-400 flex-shrink-0" />
-                <span className="text-slate-300">info@albatros.ua</span>
-              </div>
-              <div className="flex items-start space-x-2">
+              <a 
+                href="tel:+380441234567"
+                className="flex items-center space-x-2 text-slate-300 hover:text-emerald-400 transition-colors duration-300 group"
+              >
+                <Phone className="h-3 w-3 sm:h-4 sm:w-4 text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <span>+380 44 123-45-67</span>
+              </a>
+              <a 
+                href="mailto:info@albatros.ua"
+                className="flex items-center space-x-2 text-slate-300 hover:text-emerald-400 transition-colors duration-300 group"
+              >
+                <Mail className="h-3 w-3 sm:h-4 sm:w-4 text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <span>info@albatros.ua</span>
+              </a>
+              <div className="flex items-start space-x-2 text-slate-300">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-slate-300">
+                <span>
                   вул. Страхова, 123<br />
                   офіс 100<br />
                   Київ, 01001

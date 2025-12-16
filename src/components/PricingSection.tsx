@@ -78,11 +78,12 @@ export function PricingSection() {
           {plans.map((plan, index) => (
             <Card 
               key={index}
-              className={`relative border-2 transition-all duration-300 hover:shadow-lg ${
+              className={`relative border-2 transition-all duration-300 hover:shadow-xl cursor-pointer group ${
                 plan.popular 
                   ? 'border-emerald-300 shadow-md scale-105 lg:scale-110' 
                   : 'border-slate-200 hover:border-emerald-200'
               }`}
+              onClick={() => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' })}
             >
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -94,14 +95,14 @@ export function PricingSection() {
               )}
               
               <CardHeader className="text-center pb-4">
-                <CardTitle className="text-lg sm:text-xl lg:text-2xl text-slate-800 mb-2">
+                <CardTitle className="text-lg sm:text-xl lg:text-2xl text-slate-800 mb-2 group-hover:text-emerald-700 transition-colors duration-300">
                   {plan.name}
                 </CardTitle>
                 <CardDescription className="text-sm text-slate-600 mb-4">
                   {plan.description}
                 </CardDescription>
                 <div className="flex items-baseline justify-center gap-1">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+                  <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 group-hover:text-emerald-600 transition-colors duration-300">
                     {plan.price}
                   </span>
                   <span className="text-sm sm:text-base text-slate-600">грн/{plan.period}</span>
@@ -112,7 +113,7 @@ export function PricingSection() {
                 <ul className="space-y-3">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-start gap-3">
-                      <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
                       <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         {feature}
                       </span>
@@ -129,7 +130,10 @@ export function PricingSection() {
                         ? 'bg-emerald-600 hover:bg-emerald-700 text-white' 
                         : 'border-slate-300 text-slate-700 hover:bg-slate-50'
                     }`}
-                    onClick={() => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' })}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
                   >
                     {plan.buttonText}
                   </Button>
