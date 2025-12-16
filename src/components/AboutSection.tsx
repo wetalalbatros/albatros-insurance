@@ -65,10 +65,14 @@ export function AboutSection() {
           <div className="flex-1 order-1 lg:order-2">
             <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2">
               {features.map((feature, index) => (
-                <Card key={index} className="border border-slate-200/60 shadow-sm hover:shadow-md transition-all duration-200 hover:border-emerald-200">
+                <Card 
+                  key={index} 
+                  className="border border-slate-200/60 shadow-sm hover:shadow-md transition-all duration-300 hover:border-emerald-200 hover:-translate-y-1 cursor-pointer group"
+                  onClick={() => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' })}
+                >
                   <CardContent className="p-4 sm:p-6">
-                    <feature.icon className="h-7 w-7 sm:h-8 sm:w-8 text-emerald-500 mb-3 sm:mb-4" />
-                    <h3 className="font-semibold text-slate-800 mb-2 text-sm sm:text-base">{feature.title}</h3>
+                    <feature.icon className="h-7 w-7 sm:h-8 sm:w-8 text-emerald-500 mb-3 sm:mb-4 group-hover:scale-110 group-hover:text-emerald-600 transition-all duration-300" />
+                    <h3 className="font-semibold text-slate-800 mb-2 text-sm sm:text-base group-hover:text-emerald-700 transition-colors duration-300">{feature.title}</h3>
                     <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{feature.description}</p>
                   </CardContent>
                 </Card>

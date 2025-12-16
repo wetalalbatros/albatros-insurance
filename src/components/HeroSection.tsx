@@ -19,7 +19,7 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 size="lg" 
-                className="px-8 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm" 
+                className="px-8 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300" 
                 onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Розрахувати вартість
@@ -27,7 +27,7 @@ export function HeroSection() {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="px-8 border-slate-300 text-slate-700 hover:bg-slate-50" 
+                className="px-8 border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-emerald-300 hover:scale-105 transition-all duration-300" 
                 onClick={() => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Отримати пропозицію
